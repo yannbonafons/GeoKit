@@ -4,7 +4,7 @@ Country, currency, address, and phone number data and ISO validation rules for S
 
 ## Requirements
 
-- iOS 17+
+- iOS 18+
 - Swift 6.0
 - Xcode 26+
 
@@ -83,6 +83,11 @@ CountryPicker(selection: $country,
 
 TextField("Phone", text: $phoneNumber)
     .phoneNumberFormatting(text: $phoneNumber, country: country)
+
+// Keeps the caret in place when editing in the middle of the number
+@State private var selection: TextSelection?
+TextField("Phone", text: $phoneNumber, selection: $selection)
+    .phoneNumberFormatting(text: $phoneNumber, selection: $selection, country: country)
 ```
 
 ## Data coverage

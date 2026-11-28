@@ -11,7 +11,7 @@ Sources/GeoKit/
     Phone/                  # PhoneRules, PhoneNumberValidator, PhoneNumberFormatter (backed by PhoneNumberKit)
     Address/                # Address, AddressRules, Subdivision, AddressValidator
     Currency/               # Currency
-    SwiftUI/                # CountryPicker, phoneNumberFormatting(text:country:) ViewModifier
+    SwiftUI/                # CountryPicker, phoneNumberFormatting(text:country:) ViewModifier (`selection:` overload keeps the caret in place)
 Tests/GeoKitTests/          # Unit tests (Swift Testing)
 Example/GeoKitApp/          # Demo app (Xcode project via project.yml)
 ```
@@ -20,7 +20,7 @@ Example/GeoKitApp/          # Demo app (Xcode project via project.yml)
 
 - Swift 6, strict concurrency (`actor`, `Sendable`)
 - SPM (swift-tools-version: 6.2)
-- Minimum deployment: iOS 17
+- Minimum deployment: iOS 18
 - Testing framework: Swift Testing (`import Testing`)
 - Approachable concurrency: YES
 - Default actor isolation: MainActor
