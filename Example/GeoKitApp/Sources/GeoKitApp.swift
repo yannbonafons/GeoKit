@@ -18,6 +18,7 @@ struct ContentView: View {
     @State private var postcode = ""
     @State private var subdivisionCode = ""
     @State private var isPickingCountry = false
+    @State private var selection: TextSelection? = nil
 
     private var selectedCountry: Country { country ?? .fr }
 
@@ -32,7 +33,9 @@ struct ContentView: View {
             .sheet(isPresented: $isPickingCountry) {
                 NavigationStack {
                     CountryPicker(selection: $country,
-                                  showsDialCode: false)
+                                  showsDialCode: false,
+                                  backgroundColor: .red,
+                                  rowBackgroundColor: .blue)
                         .navigationTitle("Country")
                         .navigationBarTitleDisplayMode(.inline)
                 }
@@ -63,9 +66,13 @@ struct ContentView: View {
 
     private var phoneSection: some View {
         Section("Phone") {
-            TextField(PhoneNumberValidator.placeholder(for: selectedCountry), text: $phoneNumber)
+            TextField(PhoneNumberValidator.placeholder(for: selectedCountry),
+                      text: $phoneNumber,
+                      selection: $selection)
                 .keyboardType(.phonePad)
-                .phoneNumberFormatting(text: $phoneNumber, country: selectedCountry)
+                .phoneNumberFormatting(text: $phoneNumber,
+                                       selection: $selection,
+                                       country: selectedCountry)
             if !phoneNumber.isEmpty {
                 let isValid = PhoneNumberValidator.isValid(phoneNumber, country: selectedCountry)
                 validityLabel(isValid: isValid, validText: "Valid number", invalidText: "Invalid number")
